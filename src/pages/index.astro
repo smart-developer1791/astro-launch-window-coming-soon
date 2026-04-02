@@ -1,0 +1,51 @@
+---
+import LaunchWindowHero from '../components/LaunchWindowHero.astro';
+import MainLayout from '../layouts/MainLayout.astro';
+import { absoluteUrl, site } from '../data/site';
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: site.legalName,
+    url: site.url,
+    email: site.email,
+    description: site.description
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Event',
+    name: `${site.name} launch window`,
+    startDate: site.launchDate,
+    endDate: new Date(new Date(site.launchDate).getTime() + site.launchWindowMinutes * 60 * 1000).toISOString(),
+    eventStatus: 'https://schema.org/EventScheduled',
+    eventAttendanceMode: 'https://schema.org/OnlineEventAttendanceMode',
+    location: {
+      '@type': 'VirtualLocation',
+      url: absoluteUrl('/')
+    },
+    description: site.description
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: `${site.name} launch window coming soon page`,
+    url: absoluteUrl('/'),
+    description: site.description
+  }
+];
+---
+
+<MainLayout
+  title="Windowline | Launch window coming soon"
+  description={site.description}
+  path="/"
+  schema={schema}
+>
+  <LaunchWindowHero
+    target={site.launchDate}
+    origin={site.countdownOrigin}
+    loopParam={site.loopParam}
+    speedParam={site.speedParam}
+  />
+</MainLayout>

@@ -1,0 +1,163 @@
+---
+import { countdownDurationMs, launchWindowMs, site } from '../data/site';
+
+interface Props {
+  target: string;
+  origin: string;
+  loopParam?: string;
+  speedParam?: string;
+}
+
+const { target, origin, loopParam = site.loopParam, speedParam = site.speedParam } = Astro.props;
+
+const initialValues = {
+  days: '000',
+  hours: '00',
+  minutes: '00',
+  seconds: '00'
+};
+---
+
+<section id="window" class="pb-20 pt-28 sm:pb-24 sm:pt-32">
+  <div
+    class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8"
+    data-launch-root
+    data-target={target}
+    data-origin={origin}
+    data-loop-param={loopParam}
+    data-speed-param={speedParam}
+    data-duration={countdownDurationMs}
+    data-window-ms={launchWindowMs}
+    data-opening-soon-hours={site.phaseThresholdsHours.openingSoon}
+  >
+    <div class="overflow-hidden rounded-[2.25rem] border border-[#1c2431]/10 bg-white/76 shadow-[0_28px_80px_rgba(28,36,49,0.08)] backdrop-blur-xl">
+      <div class="border-b border-[#1c2431]/8 px-5 py-5 sm:px-8 lg:px-10">
+        <div class="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
+          <div class="max-w-3xl">
+            <span class="inline-flex rounded-full border border-[#1c2431]/10 bg-[#1f2732]/4 px-4 py-2 text-[0.72rem] font-semibold uppercase tracking-[0.18em] text-[#697486]">
+              {site.heroEyebrow}
+            </span>
+            <h1 class="mt-6 max-w-[11ch] font-display text-[2.6rem] font-bold uppercase leading-[0.95] tracking-[-0.02em] text-[#1c2431] sm:text-[4rem] lg:text-[4.9rem]">
+              {site.heroTitle}
+            </h1>
+          </div>
+
+          <div class="min-w-0 rounded-[1.5rem] border border-[#1c2431]/10 bg-[#f8f6f0] px-4 py-4 lg:max-w-sm">
+            <p class="text-[0.68rem] uppercase tracking-[0.16em] text-[#697486]">Live state</p>
+            <p class="mt-3 font-display text-2xl font-bold uppercase tracking-[0.05em] text-[#1c2431]" data-phase-label>Scheduled</p>
+            <p class="mt-2 text-sm leading-6 text-[#5b6577]" data-window-copy>Window opens in</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid gap-8 px-5 py-6 sm:px-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(19rem,0.85fr)] lg:px-10 lg:py-8">
+        <div>
+          <p class="max-w-3xl text-base leading-8 text-[#5b6577]">
+            {site.heroCopy}
+          </p>
+
+          <div class="mt-8 rounded-[1.8rem] border border-[#1c2431]/10 bg-[#f8f6f0] p-4 sm:p-5">
+            <div class="flex flex-col gap-3 border-b border-[#1c2431]/8 pb-4 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <p class="text-[0.68rem] uppercase tracking-[0.16em] text-[#697486]">Countdown mode</p>
+                <p class="mt-2 font-display text-xl font-bold uppercase tracking-[0.05em] text-[#1c2431]" data-countdown-label>Window opens in</p>
+              </div>
+              <p class="text-sm text-[#5b6577]" data-viewer-timezone>Resolving timezone...</p>
+            </div>
+
+            <div class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
+              <div class="rounded-[1.35rem] border border-[#1c2431]/10 bg-white px-4 py-4 text-center shadow-[0_14px_24px_rgba(28,36,49,0.04)]">
+                <p class="text-[0.66rem] uppercase tracking-[0.16em] text-[#697486]">Days</p>
+                <p class="mt-3 font-display text-[2.3rem] font-bold uppercase leading-none tracking-[0.05em] text-[#1c2431] tabular-nums" data-unit-value="days">{initialValues.days}</p>
+              </div>
+              <div class="rounded-[1.35rem] border border-[#1c2431]/10 bg-white px-4 py-4 text-center shadow-[0_14px_24px_rgba(28,36,49,0.04)]">
+                <p class="text-[0.66rem] uppercase tracking-[0.16em] text-[#697486]">Hours</p>
+                <p class="mt-3 font-display text-[2.3rem] font-bold uppercase leading-none tracking-[0.05em] text-[#1c2431] tabular-nums" data-unit-value="hours">{initialValues.hours}</p>
+              </div>
+              <div class="rounded-[1.35rem] border border-[#1c2431]/10 bg-white px-4 py-4 text-center shadow-[0_14px_24px_rgba(28,36,49,0.04)]">
+                <p class="text-[0.66rem] uppercase tracking-[0.16em] text-[#697486]">Minutes</p>
+                <p class="mt-3 font-display text-[2.3rem] font-bold uppercase leading-none tracking-[0.05em] text-[#1c2431] tabular-nums" data-unit-value="minutes">{initialValues.minutes}</p>
+              </div>
+              <div class="rounded-[1.35rem] border border-[#1c2431]/10 bg-white px-4 py-4 text-center shadow-[0_14px_24px_rgba(28,36,49,0.04)]">
+                <p class="text-[0.66rem] uppercase tracking-[0.16em] text-[#697486]">Seconds</p>
+                <p class="mt-3 font-display text-[2.3rem] font-bold uppercase leading-none tracking-[0.05em] text-[#1c2431] tabular-nums" data-unit-value="seconds">{initialValues.seconds}</p>
+              </div>
+            </div>
+
+            <div class="mt-5 rounded-[1.35rem] border border-[#1c2431]/10 bg-white px-4 py-4 shadow-[0_14px_24px_rgba(28,36,49,0.04)]">
+              <div class="flex items-center justify-between gap-4">
+                <div>
+                  <p class="text-[0.66rem] uppercase tracking-[0.16em] text-[#697486]">Window meter</p>
+                  <p class="mt-2 text-sm text-[#5b6577]" data-threshold-label>Waiting for the opening soon threshold</p>
+                </div>
+                <p class="font-display text-sm font-bold uppercase tracking-[0.08em] text-[#1c2431]" data-meter-status>Prelaunch</p>
+              </div>
+              <div class="mt-4">
+                <div class="relative h-3 rounded-full bg-[#1f2732]/10">
+                  <div class="absolute inset-y-0 left-0 rounded-full bg-[linear-gradient(90deg,#1f2732,#95b9ff)]" data-meter-fill style="width: 0%"></div>
+                  <div class="absolute top-1/2 h-5 w-5 -translate-y-1/2 rounded-full border-2 border-white bg-[#1f2732] shadow-[0_8px_18px_rgba(28,36,49,0.18)]" data-meter-marker style="left: 0%"></div>
+                </div>
+                <div class="mt-3 flex items-center justify-between text-[0.66rem] uppercase tracking-[0.16em] text-[#697486]">
+                  <span>Origin</span>
+                  <span>Window open</span>
+                  <span>Window close</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <a class="inline-flex items-center justify-center rounded-full border border-[#1c2431]/10 bg-[#1f2732] px-6 py-3 text-sm font-semibold uppercase tracking-[0.16em] text-white transition hover:-translate-y-0.5 hover:bg-[#151b23]" href={site.primaryCta.href}>
+              {site.primaryCta.label}
+            </a>
+            <button class="inline-flex cursor-pointer items-center justify-center rounded-full border border-[#1c2431]/10 bg-white px-6 py-3 text-sm font-semibold uppercase tracking-[0.16em] text-[#1c2431] transition hover:-translate-y-0.5 hover:bg-[#f3f0e8]" type="button" data-copy-button>
+              Copy launch details
+            </button>
+            <a class="inline-flex items-center justify-center rounded-full border border-[#1c2431]/10 bg-[#1f2732]/4 px-6 py-3 text-sm font-semibold uppercase tracking-[0.16em] text-[#1c2431] transition hover:-translate-y-0.5 hover:bg-[#1f2732]/8" href={site.secondaryCta.href}>
+              {site.secondaryCta.label}
+            </a>
+          </div>
+
+          <p class="mt-4 text-[0.72rem] uppercase tracking-[0.16em] text-[#697486]">
+            {site.heroNote}
+          </p>
+        </div>
+
+        <aside class="rounded-[1.8rem] border border-[#1c2431]/10 bg-[#fbfaf6] p-4 shadow-[0_18px_42px_rgba(28,36,49,0.06)] sm:p-5">
+          <div class="flex items-center justify-between gap-4 border-b border-[#1c2431]/8 pb-4">
+            <div>
+              <p class="text-[0.66rem] uppercase tracking-[0.16em] text-[#697486]">Release manifest</p>
+              <p class="mt-2 font-display text-xl font-bold uppercase tracking-[0.05em] text-[#1c2431]">Window details</p>
+            </div>
+            <span class="rounded-full border border-[#1c2431]/10 bg-white px-3 py-1 text-[0.66rem] uppercase tracking-[0.16em] text-[#697486]">UTC locked</span>
+          </div>
+
+          <div class="mt-4 space-y-3">
+            <div class="rounded-[1.2rem] border border-[#1c2431]/10 bg-white px-4 py-4">
+              <p class="text-[0.66rem] uppercase tracking-[0.16em] text-[#697486]">Window opens</p>
+              <p class="mt-2 font-display text-lg font-bold uppercase tracking-[0.04em] text-[#1c2431]" data-local-start>Resolving...</p>
+              <p class="mt-1 text-sm text-[#5b6577]" data-utc-start>{site.launchDisplay}</p>
+            </div>
+            <div class="rounded-[1.2rem] border border-[#1c2431]/10 bg-white px-4 py-4">
+              <p class="text-[0.66rem] uppercase tracking-[0.16em] text-[#697486]">Window closes</p>
+              <p class="mt-2 font-display text-lg font-bold uppercase tracking-[0.04em] text-[#1c2431]" data-local-end>Resolving...</p>
+              <p class="mt-1 text-sm text-[#5b6577]" data-utc-end>{site.launchWindowCloseDisplay}</p>
+            </div>
+            <div class="rounded-[1.2rem] border border-[#1c2431]/10 bg-white px-4 py-4">
+              <p class="text-[0.66rem] uppercase tracking-[0.16em] text-[#697486]">Copy status</p>
+              <p class="mt-2 text-sm leading-6 text-[#5b6577]" data-copy-status>Ready to copy the launch window details.</p>
+            </div>
+            <div class="rounded-[1.2rem] border border-[#1c2431]/10 bg-white px-4 py-4">
+              <p class="text-[0.66rem] uppercase tracking-[0.16em] text-[#697486]">Support</p>
+              <a class="mt-2 inline-flex text-sm font-semibold text-[#1c2431] underline decoration-[#1c2431]/24 underline-offset-4" href={site.tertiaryCta.href}>
+                {site.tertiaryCta.label}
+              </a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="../scripts/launchWindow.ts"></script>

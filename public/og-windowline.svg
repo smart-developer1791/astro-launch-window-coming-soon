@@ -1,0 +1,19 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="630" fill="#F4F1E8"/>
+  <rect x="72" y="72" width="1056" height="486" rx="34" fill="#FBFAF6" stroke="#D8D2C4" stroke-width="2"/>
+  <text x="132" y="166" fill="#697486" font-family="Space Grotesk, Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="8">LAUNCH WINDOW</text>
+  <text x="132" y="262" fill="#1C2431" font-family="Space Grotesk, Arial, sans-serif" font-size="76" font-weight="700">Windowline</text>
+  <text x="132" y="336" fill="#1C2431" font-family="Space Grotesk, Arial, sans-serif" font-size="76" font-weight="700">Coming Soon</text>
+  <text x="132" y="400" fill="#697486" font-family="IBM Plex Sans, Arial, sans-serif" font-size="28">Astro launch window page.</text>
+
+  <rect x="760" y="140" width="280" height="260" rx="30" fill="#FFFFFF" stroke="#D8D2C4" stroke-width="2"/>
+  <text x="800" y="188" fill="#697486" font-family="IBM Plex Sans, Arial, sans-serif" font-size="16" font-weight="600" letter-spacing="2">WINDOW OPENS</text>
+  <text x="800" y="228" fill="#1C2431" font-family="Space Grotesk, Arial, sans-serif" font-size="36" font-weight="700">15:00 UTC</text>
+  <text x="800" y="286" fill="#697486" font-family="IBM Plex Sans, Arial, sans-serif" font-size="16" font-weight="600" letter-spacing="2">WINDOW CLOSES</text>
+  <text x="800" y="326" fill="#1C2431" font-family="Space Grotesk, Arial, sans-serif" font-size="36" font-weight="700">15:45 UTC</text>
+  <rect x="800" y="360" width="200" height="18" rx="9" fill="#E5E1D7"/>
+  <rect x="800" y="360" width="118" height="18" rx="9" fill="#1F2732"/>
+  <circle cx="918" cy="369" r="14" fill="#95B9FF" stroke="#FFFFFF" stroke-width="4"/>
+  <text x="800" y="432" fill="#697486" font-family="IBM Plex Sans, Arial, sans-serif" font-size="16" font-weight="600" letter-spacing="2">CALENDAR</text>
+  <text x="800" y="472" fill="#1C2431" font-family="Space Grotesk, Arial, sans-serif" font-size="30" font-weight="700">/release.ics</text>
+</svg>

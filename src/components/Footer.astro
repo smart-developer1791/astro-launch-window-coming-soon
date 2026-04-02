@@ -1,0 +1,19 @@
+---
+import { site } from '../data/site';
+---
+
+<footer id="footer" class="pb-8 pt-6">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="grid gap-4 rounded-[2rem] border border-[#1c2431]/10 bg-white/72 px-5 py-5 shadow-[0_24px_60px_rgba(28,36,49,0.08)] backdrop-blur-lg sm:grid-cols-3">
+      {site.footerItems.map((item) => (
+        <div>
+          <p class="text-[0.68rem] uppercase tracking-[0.16em] text-[#697486]">{item.label}</p>
+          <p class="mt-2 font-display text-lg font-bold uppercase tracking-[0.05em] text-[#1c2431]">{item.value}</p>
+        </div>
+      ))}
+    </div>
+    <p class="mt-4 text-[0.72rem] uppercase tracking-[0.16em] text-[#697486]">
+      Built as a practical release surface with truthful timing, copyable details, and calendar-ready output.
+    </p>
+  </div>
+</footer>

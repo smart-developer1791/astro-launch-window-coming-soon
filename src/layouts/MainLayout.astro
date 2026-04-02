@@ -1,0 +1,65 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import '../styles/global.css';
+import { absoluteUrl, site } from '../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+  path?: string;
+  schema?: unknown;
+}
+
+const { title, description, path = '/', schema } = Astro.props;
+const canonical = absoluteUrl(path);
+const socialImage = absoluteUrl(site.socialImage);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="theme-color" content="#f4f1e8" />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate" type="application/json" href="/launch-status.json" title="Launch status feed" />
+    <link rel="alternate" type="text/calendar" href="/release.ics" title="Launch calendar event" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={socialImage} />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={socialImage} />
+
+    {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
+  </head>
+  <body class="min-h-screen overflow-x-hidden bg-[#f4f1e8] text-[#1c2431] antialiased">
+    <div aria-hidden="true" class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+      <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(255,255,255,0.9),rgba(244,241,232,0.96)_45%,rgba(236,230,218,0.88)_100%)]"></div>
+      <div class="absolute inset-0 bg-[linear-gradient(to_right,rgba(28,36,49,0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(28,36,49,0.04)_1px,transparent_1px)] bg-[size:3.2rem_3.2rem]"></div>
+      <div class="absolute left-[12%] top-[12%] h-56 w-56 rounded-full bg-[#ffd978]/20 blur-3xl"></div>
+      <div class="absolute right-[10%] top-[20%] h-64 w-64 rounded-full bg-[#95b9ff]/18 blur-3xl"></div>
+    </div>
+    <Header />
+    <main>
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>
